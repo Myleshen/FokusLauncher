@@ -2,6 +2,10 @@ name: Android Build
 
 on:
   workflow_dispatch:
+    inputs:
+      tag:
+        description: "Release tag, e.g. v1.9.9-local.1"
+        required: true
   push:
     branches:
       - main
@@ -51,8 +55,9 @@ jobs:
           if-no-files-found: error
 
   release-apk:
-    if: github.event_name == 'release'
+    if: github.event_name == 'release' || github.event_name == 'workflow_dispatch'
     runs-on: ubuntu-latest
+    environment: release
     permissions:
       contents: write
     steps:
@@ -103,13 +108,22 @@ jobs:
             -storepass "${ANDROID_KEYSTORE_PASSWORD}" \
             -alias "${ANDROID_KEY_ALIAS}" > /dev/null
 
+      - name: Compute local version code
+        run: |
+          BASE="$(grep -oE 'localVersionCode.*\?: [0-9]+' app/build.gradle.kts | grep -oE '[0-9]+$')"
+          if [ -z "${BASE}" ]; then
+            echo "Could not read the base versionCode from app/build.gradle.kts"
+            exit 1
+          fi
+          echo "LOCAL_VERSION_CODE=$(( BASE * 10000 + GITHUB_RUN_NUMBER ))" >> "${GITHUB_ENV}"
+
       - name: Build release APK
         env:
           ANDROID_KEYSTORE_PATH: ${{ runner.temp }}/release.keystore
           ANDROID_KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
           ANDROID_KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
           ANDROID_KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
-        run: ./gradlew :app:assembleRelease
+        run: ./gradlew :app:assembleRelease -PlocalVersionCode=${LOCAL_VERSION_CODE}
 
       - name: Resolve signed APK
         run: |
@@ -125,3 +139,4 @@ jobs:
         uses: softprops/action-gh-release@v2
         with:
           files: ${{ env.SIGNED_APK }}
+          tag_name: ${{ inputs.tag || github.ref_name }}

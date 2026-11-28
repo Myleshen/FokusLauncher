@@ -1,4 +1,13 @@
-# Fokus Launcher
+# Fokus Local
+
+> **Personal fork of [Fokus Launcher](https://github.com/luantak/FokusLauncher).**
+> Upstream is tracked in `master`, merged into `local`, and my own changes live on top of it.
+> Every release here is my own signed build, published as a GitHub release and installed through
+> [Obtainium](https://github.com/ImranR98/Obtainium). Genuine bugs belong upstream — please report
+> them at <https://github.com/luantak/FokusLauncher/issues>.
+>
+> **Install:** add `https://github.com/Myleshen/FokusLauncher` to Obtainium.
+
 
 [![License: GPL v3](https://img.shields.io/badge/License-GPLv3-blue.svg)](https://www.gnu.org/licenses/gpl-3.0)
 [![Join Discord](https://img.shields.io/badge/Join-Discord-5865F2?logo=discord&logoColor=white)](https://discord.gg/DHVPC9Ty7g)
@@ -9,10 +18,6 @@
 Fokus Launcher is an Android launcher for people who want a simpler, cleaner
 default experience. It focuses on fast access to time, weather, and core apps,
 with minimal visual noise.
-
-[<img src="https://f-droid.org/badge/get-it-on.png"
-    alt="Get it on F-Droid"
-    height="80">](https://f-droid.org/packages/io.github.luantak.fokuslauncher/)
 
 ## Screenshots
 
