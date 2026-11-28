@@ -10,7 +10,7 @@
     <string name="configuration_export_success">Configuration exported</string>
     <string name="configuration_import_success">Configuration restored</string>
     <string name="configuration_backup_failed">Could not save or restore the configuration. Choose a valid Fokus backup and check file access.</string>
-    <string name="app_name" translatable="false">Fokus</string>
+    <string name="app_name" translatable="false">Fokus Local</string>
 
     <!-- Special drawer categories: English keys live in ReservedCategoryNames.kt; translate these for UI. -->
     <string name="drawer_filter_all_apps">All apps</string>

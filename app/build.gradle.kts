@@ -113,7 +113,7 @@ android {
         applicationId = "io.github.luantak.fokuslauncher"
         minSdk = 26
         targetSdk = 36
-        versionCode = 55
+        versionCode = (project.providers.gradleProperty("localVersionCode").orNull?.toInt()) ?: 55
         versionName = "1.9.9"
 
         testInstrumentationRunner = "com.lu4p.fokuslauncher.HiltTestRunner"
