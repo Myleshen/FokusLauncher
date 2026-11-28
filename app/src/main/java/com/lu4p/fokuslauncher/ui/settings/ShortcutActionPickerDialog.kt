@@ -58,6 +58,7 @@ fun ShortcutActionPickerDialog(
         val context = LocalContext.current
         val appLabel = stringResource(R.string.app_name)
         val widgetPageLabel = stringResource(R.string.widget_page_shortcut_label)
+        val feedPageLabel = stringResource(R.string.feed_page_shortcut_label)
         val unlockLabel = stringResource(R.string.drawer_private_space_unlock)
         val filtered =
             remember(filter, allActions) {
@@ -100,6 +101,25 @@ fun ShortcutActionPickerDialog(
                                             appLabel = appLabel,
                                             actionLabel = widgetPageLabel,
                                             target = ShortcutTarget.WidgetPage,
+                                        )
+                                    )
+                                }
+                                .padding(vertical = 10.dp, horizontal = 8.dp),
+                    )
+                }
+                item(key = "shortcut_action_feed_page") {
+                    Text(
+                        text = stringResource(R.string.feed_page_shortcut_label),
+                        style = MaterialTheme.typography.bodyLarge,
+                        color = MaterialTheme.colorScheme.onBackground,
+                        modifier =
+                            Modifier.fillMaxWidth()
+                                .clickableWithSystemSound {
+                                    onSelect(
+                                        AppShortcutAction(
+                                            appLabel = appLabel,
+                                            actionLabel = feedPageLabel,
+                                            target = ShortcutTarget.FeedPage,
                                         )
                                     )
                                 }

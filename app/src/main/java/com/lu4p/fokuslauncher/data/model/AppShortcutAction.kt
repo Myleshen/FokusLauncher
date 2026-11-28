@@ -21,6 +21,7 @@ data class AppShortcutAction(
         get() =
                 if (actionLabel == OPEN_APP_LABEL || target is ShortcutTarget.PhoneDial) appLabel
                 else if (target is ShortcutTarget.WidgetPage ||
+                        target is ShortcutTarget.FeedPage ||
                         target is ShortcutTarget.UnlockPrivateSpace) actionLabel
                 else "$appLabel - $actionLabel"
 

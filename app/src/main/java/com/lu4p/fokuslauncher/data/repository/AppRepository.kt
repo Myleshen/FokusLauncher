@@ -906,6 +906,7 @@ internal constructor(
                             mode == DotSearchTargetMode.SHORTCUT &&
                             launchDotShortcutTarget(profileKey, target)
             is ShortcutTarget.WidgetPage -> return false
+            is ShortcutTarget.FeedPage -> return false
             is ShortcutTarget.UnlockPrivateSpace -> return false
         }
     }
@@ -951,6 +952,7 @@ internal constructor(
                     startDotSearchActivity(dotSearchLaunchContext(profileKey, target), intent)
                 }
                 is ShortcutTarget.WidgetPage -> false
+                is ShortcutTarget.FeedPage -> false
                 is ShortcutTarget.UnlockPrivateSpace -> false
             }
 
@@ -977,6 +979,7 @@ internal constructor(
                     is ShortcutTarget.DeepLink,
                     is ShortcutTarget.PhoneDial,
                     is ShortcutTarget.WidgetPage,
+                    is ShortcutTarget.FeedPage,
                     is ShortcutTarget.UnlockPrivateSpace -> null
                     null -> null
                 } ?: return Process.myUserHandle()

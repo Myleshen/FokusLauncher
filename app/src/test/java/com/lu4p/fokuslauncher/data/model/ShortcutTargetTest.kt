@@ -67,6 +67,13 @@ class ShortcutTargetTest {
     }
 
     @Test
+    fun `encode and decode feed page internal token`() {
+        val target = ShortcutTarget.FeedPage
+        assertEquals("internal:feed_page", ShortcutTarget.encode(target))
+        assertEquals(target, ShortcutTarget.decode("internal:feed_page"))
+    }
+
+    @Test
     fun `private space unlock target survives persistence`() {
         val raw = "internal:unlock_private_space"
         val target = ShortcutTarget.decode(raw)

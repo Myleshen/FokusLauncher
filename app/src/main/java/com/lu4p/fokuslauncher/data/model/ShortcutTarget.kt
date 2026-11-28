@@ -11,6 +11,7 @@ import java.util.Base64
  * - Launcher shortcut action: "launcher:<base64(packageName)>:<base64(shortcutId)>"
  * - Default phone/dialer: "internal:phone" ([PhoneDial] — uses [android.content.Intent.ACTION_DIAL])
  * - Launcher widget page: "internal:widget_page" ([WidgetPage])
+ * - Miniflux feed page: "internal:feed_page" ([FeedPage])
  * - Private Space unlock: "internal:unlock_private_space" ([UnlockPrivateSpace])
  *
  * Legacy values without a prefix are treated as app package names.
@@ -26,6 +27,9 @@ sealed interface ShortcutTarget {
     /** Opens Fokus' in-launcher Android widget page. */
     data object WidgetPage : ShortcutTarget
 
+    /** Opens Fokus' in-launcher Miniflux feed page. */
+    data object FeedPage : ShortcutTarget
+
     /** Requests Android's Private Space authentication flow. */
     data object UnlockPrivateSpace : ShortcutTarget
 
@@ -36,6 +40,7 @@ sealed interface ShortcutTarget {
         private const val INTERNAL_PREFIX = "internal:"
         private const val PHONE_INTERNAL_KEY = "phone"
         private const val WIDGET_PAGE_INTERNAL_KEY = "widget_page"
+        private const val FEED_PAGE_INTERNAL_KEY = "feed_page"
         private const val UNLOCK_PRIVATE_SPACE_INTERNAL_KEY = "unlock_private_space"
 
         /**
@@ -51,6 +56,7 @@ sealed interface ShortcutTarget {
                         when (raw.removePrefix(INTERNAL_PREFIX).trim()) {
                             PHONE_INTERNAL_KEY -> PhoneDial
                             WIDGET_PAGE_INTERNAL_KEY -> WidgetPage
+                            FEED_PAGE_INTERNAL_KEY -> FeedPage
                             UNLOCK_PRIVATE_SPACE_INTERNAL_KEY -> UnlockPrivateSpace
                             else -> null
                         }
@@ -83,6 +89,7 @@ sealed interface ShortcutTarget {
                 LAUNCHER_PREFIX + encodePart(target.packageName) + ":" + encodePart(target.shortcutId)
             is PhoneDial -> INTERNAL_PREFIX + PHONE_INTERNAL_KEY
             is WidgetPage -> INTERNAL_PREFIX + WIDGET_PAGE_INTERNAL_KEY
+            is FeedPage -> INTERNAL_PREFIX + FEED_PAGE_INTERNAL_KEY
             is UnlockPrivateSpace -> INTERNAL_PREFIX + UNLOCK_PRIVATE_SPACE_INTERNAL_KEY
         }
 

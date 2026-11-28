@@ -69,6 +69,7 @@
     <!-- Right-shortcut target: ACTION_DIAL / system default, not a specific installed "Phone" app -->
     <string name="shortcut_target_phone">Phone (default dialer)</string>
     <string name="widget_page_shortcut_label">Widget page</string>
+    <string name="feed_page_shortcut_label">Feed</string>
     <string name="toast_weather_app_launch_failed">Selected weather app could not be launched</string>
     <string name="toast_digital_wellbeing_launch_failed">Digital Wellbeing could not be opened</string>
 
@@ -565,4 +566,35 @@
     <string name="discord_invitation_body">Join our Discord community to share ideas, get help, and see what’s coming next.</string>
     <string name="discord_invitation_join">Join Discord</string>
     <string name="discord_invitation_decline">No thanks</string>
+
+    <!-- Feed (Miniflux) -->
+    <string name="feed_title">Feed</string>
+    <string name="feed_refresh">Refresh feed</string>
+    <string name="feed_mark_all_read">Mark all read</string>
+    <string name="feed_mark_read">Mark read</string>
+    <string name="feed_not_configured">Add your Miniflux server and API key in Settings to see your unread feed.</string>
+    <string name="feed_open_settings">Open feed settings</string>
+    <string name="feed_load_failed">Couldn’t load your feed.</string>
+    <string name="feed_retry">Retry</string>
+    <string name="feed_all_caught_up">You’re all caught up.</string>
+    <string name="feed_load_more">Load more</string>
+    <string name="feed_open_link_failed">No app can open this link</string>
+    <string name="feed_time_now">just now</string>
+    <string name="feed_time_minutes_ago">%1$d min ago</string>
+    <string name="feed_time_hours_ago">%1$dh ago</string>
+    <string name="feed_time_days_ago">%1$dd ago</string>
+
+    <!-- Settings - Feed (Miniflux) -->
+    <string name="settings_feed_title">Feed</string>
+    <string name="settings_feed_subtitle">Miniflux unread entries</string>
+    <string name="settings_feed_screen_title">Feed (Miniflux)</string>
+    <string name="settings_feed_explanation">Shows unread entries from a self-hosted Miniflux instance. Create an API key in Miniflux under Settings → API Keys.</string>
+    <string name="settings_feed_server_label">Server URL</string>
+    <string name="settings_feed_token_label">API key</string>
+    <string name="settings_feed_token_show">Show API key</string>
+    <string name="settings_feed_token_hide">Hide API key</string>
+    <string name="settings_feed_reset_url">Reset to default URL</string>
+    <string name="settings_feed_test">Test connection</string>
+    <string name="settings_feed_testing">Testing…</string>
+    <string name="settings_feed_test_success">Connected as %1$s</string>
 </resources>

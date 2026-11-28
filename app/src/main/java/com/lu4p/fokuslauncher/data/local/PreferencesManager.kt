@@ -261,8 +261,12 @@ private constructor(
                 intPreferencesKey("long_lock_return_home_threshold_minutes")
         private val LONG_LOCK_LAST_SCREEN_OFF_AT_MS_KEY =
                 longPreferencesKey("long_lock_last_screen_off_at_ms")
+        private val MINIFLUX_BASE_URL_KEY = stringPreferencesKey("miniflux_base_url")
+        private val MINIFLUX_API_TOKEN_KEY = stringPreferencesKey("miniflux_api_token")
 
         const val DEFAULT_LONG_LOCK_RETURN_HOME_THRESHOLD_MINUTES = 15
+
+        const val DEFAULT_MINIFLUX_BASE_URL = "https://rss.myleshenp.dev"
 
         /** Max length for custom profile display names (drawer sections, badges). */
         const val MAX_PROFILE_DISPLAY_NAME_LENGTH = 40
@@ -482,6 +486,15 @@ private constructor(
 
     suspend fun setPreferredCalendarTap(target: WidgetTapTarget?) =
             setPref(PREFERRED_CALENDAR_APP_KEY, encodeWidgetTapTarget(target))
+
+    // --- Feed (Miniflux) ---
+
+    val minifluxBaseUrlFlow: Flow<String> =
+            prefFlow(MINIFLUX_BASE_URL_KEY, DEFAULT_MINIFLUX_BASE_URL)
+    suspend fun setMinifluxBaseUrl(url: String) = setPref(MINIFLUX_BASE_URL_KEY, url.trim())
+
+    val minifluxApiTokenFlow: Flow<String> = prefFlow(MINIFLUX_API_TOKEN_KEY, "")
+    suspend fun setMinifluxApiToken(token: String) = setPref(MINIFLUX_API_TOKEN_KEY, token.trim())
 
     // --- System UI ---
 
