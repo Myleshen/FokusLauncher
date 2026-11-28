@@ -1651,6 +1651,7 @@ class HomeViewModel @Inject constructor(
                 true
             }
             is ShortcutTarget.WidgetPage -> false
+            is ShortcutTarget.FeedPage -> false
             is ShortcutTarget.UnlockPrivateSpace -> privateSpaceManager.requestUnlock()
             is ShortcutTarget.DeepLink -> {
                 launchDeepLink(target.intentUri)
@@ -1925,6 +1926,7 @@ class HomeViewModel @Inject constructor(
                 is ShortcutTarget.DeepLink,
                 is ShortcutTarget.PhoneDial,
                 is ShortcutTarget.WidgetPage,
+                is ShortcutTarget.FeedPage,
                 is ShortcutTarget.UnlockPrivateSpace -> null
             }
 
